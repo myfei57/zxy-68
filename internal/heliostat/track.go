@@ -1,7 +1,10 @@
 package heliostat
 
 func (f *Field) Track() (float64, error) {
-	durable := f.reader.CurrentIrradiance()
+	durable, err := f.reader.DurableIrradiance()
+	if err != nil {
+		return 0, err
+	}
 	azimuth := azimuthFor(durable)
 	elevation := elevationFor(durable)
 	for _, h := range f.mirrors {

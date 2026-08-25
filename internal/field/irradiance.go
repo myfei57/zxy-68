@@ -4,7 +4,6 @@ import "cspplant/internal/store"
 
 type Irradiance struct {
 	current float64
-	durable float64
 	store   *store.Store
 }
 
@@ -25,7 +24,7 @@ func (i *Irradiance) CurrentIrradiance() float64 {
 }
 
 func (i *Irradiance) Persist() error {
-	return i.store.Save("field/irradiance", i.durable)
+	return i.store.Save("field/irradiance", i.current)
 }
 
 func (i *Irradiance) Durable() (float64, error) {
