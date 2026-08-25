@@ -17,6 +17,9 @@ func (l *Loop) RampPump(level float64) {
 }
 
 func (l *Loop) Startup(recv *receiver.Receiver) error {
+	if !recv.FlowConfirmed() {
+		return receiver.ErrNoFlow
+	}
 	l.StartPump()
 	return nil
 }
