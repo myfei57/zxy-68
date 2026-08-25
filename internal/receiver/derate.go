@@ -11,9 +11,9 @@ func (r *Receiver) SetDerate(v float64) {
 }
 
 func (r *Receiver) ApplyTemperature(celsius float64) float64 {
-	if celsius < 620 {
-		return r.derate
-	}
+	// Keep the derate consistent with the current temperature so that, once the
+	// receiver cools, the rating recovers instead of being frozen at a stale
+	// fault value. DerateFactor already returns 1.0 below 620 °C.
 	r.derate = temp.DerateFactor(celsius)
 	return r.derate
 }
